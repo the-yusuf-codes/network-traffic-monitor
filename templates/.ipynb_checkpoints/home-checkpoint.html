@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Traffic Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            width: 420px;
+        }
+
+        h2 {
+            color: #222222;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #444444;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            border: 1px solid #cccccc;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e8f1ff;
+            border-left: 5px solid #007BFF;
+            border-radius: 6px;
+            font-size: 18px;
+            color: #004085;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Network Traffic Prediction</h2>
+
+        <form method="POST" action="/">
+            <label>Flow Duration:</label>
+            <input type="number" step="any" name="flow_duration" required>
+
+            <label>Total Fwd Packets:</label>
+            <input type="number" step="any" name="tot_fwd_pkts" required>
+
+            <label>Total Backward Packets:</label>
+            <input type="number" step="any" name="tot_bwd_pkts" required>
+
+            <label>Flow IAT Mean:</label>
+            <input type="number" step="any" name="flow_iat_mean" required>
+
+            <label>Fwd IAT Total:</label>
+            <input type="number" step="any" name="fwd_iat_tot" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
+<!--<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Traffic Prediction</title>
+</head>
+<body>
+
+<h2>Network Traffic Prediction</h2>
+
+<form method="POST" action="/">
+    <label>Flow Duration:</label>
+    <input type="number" step="any" name="flow_duration" required><br><br>
+
+    <label>Total Fwd Packets:</label>
+    <input type="number" step="any" name="tot_fwd_pkts" required><br><br>
+
+    <label>Total Backward Packets:</label>
+    <input type="number" step="any" name="tot_bwd_pkts" required><br><br>
+
+    <label>Flow IAT Mean:</label>
+    <input type="number" step="any" name="flow_iat_mean" required><br><br>
+
+    <label>Fwd IAT Total:</label>
+    <input type="number" step="any" name="fwd_iat_tot" required><br><br>
+
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction %}
+    <h3>{{ prediction }}</h3>
+{% endif %}
+
+</body>
+</html>-->
+<!--<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Attack Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 400px;
+        }
+
+        h1 {
+            color: #333333;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555555;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #cccccc;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        h2 {
+            color: #007BFF;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Network Attack Prediction</h1>
+        <form action="/" method="post">
+            <label>Flow Duration:</label>
+            <input type="text" name="flow_duration">
+
+            <label>Total Fwd Packets:</label>
+            <input type="text" name="fwd_packets">
+
+            <label>Total Backward Packets:</label>
+            <input type="text" name="bwd_packets">
+
+            <label>Flow IAT Mean:</label>
+            <input type="text" name="iat_mean">
+
+            <label>Fwd IAT Total:</label>
+            <input type="text" name="fwd_iat_total">
+
+            <input type="submit" value="Predict">
+        </form>
+
+        {% if result %}
+        <h2>{{ result }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>-->
